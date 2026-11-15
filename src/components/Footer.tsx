@@ -22,6 +22,7 @@ export default function Footer() {
             <Link href="/how-skipper-works" style={a}>How it works</Link>
             <Link href="/sms-consent" style={a}>SMS Consent</Link>
             <a href="https://app.ayeayeskipper.com" style={a}>Boater log in</a>
+            <a href="https://expressdocks.com/?utm_source=skipper&utm_medium=footer" target="_blank" rel="noopener" style={{ ...a, color: TEAL, fontWeight: 700 }}>Need docks? ExpressDocks.com →</a>
           </div>
         </div>
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', paddingTop: 20, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
