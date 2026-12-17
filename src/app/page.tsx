@@ -170,7 +170,7 @@ const FAQ: [string, string][] = [
 ]
 
 
-type Shot = { src: string; alt: string; phone?: boolean }
+type Shot = { src: string; alt: string; phone?: boolean; mobileSrc?: string }
 type Show = { id: string; eyebrow: string; title: string; sub: string; points: [string, string][]; shots: Shot[]; note?: string }
 
 const SHOWS: Show[] = [
@@ -319,14 +319,16 @@ const SHOWS: Show[] = [
     id: 'messaging', eyebrow: 'Messaging', title: 'One inbox. Customers, crew and the whole marina.',
     sub: 'Reply to a customer by app message or by text from the same thread. Send a broadcast to everyone in slips, on moorings or in the yard. Keep your dock crew in their own group chats.',
     points: [
+      ['Balance and boat location on every thread', 'Each conversation shows what the customer owes and where their boat is, so you answer with the full picture. Balances refresh every 30 seconds, and a paid invoice drops off.'],
       ['App or text, per thread', 'A switch on every conversation: send it as an app message or as a text.'],
       ['Broadcast', 'Reach groups such as slips, moorings, yard and transient by app and text. An emergency mode texts everyone.'],
       ['Channels', 'Office, Dock Ops, Fuel, Store, Service, Security and Launch Service, each with its own staff.'],
       ['Crew group chats', 'Dock hands and mechanics get group windows, so everyone sees who is handling what.'],
     ],
     shots: [
-      { src: '/collage/messages-inbox.jpg', alt: 'Skipper messages inbox with unread conversations' },
+      { src: '/collage/messages-inbox.jpg', mobileSrc: '/collage/messages-inbox-phone.jpg', alt: 'Skipper messages inbox with unread conversations' },
     ],
+    note: 'Sample marina, demo data. See who owes what, and which slip they are in, right on the message.',
   },
   {
     id: 'waitlist', eyebrow: 'Wait list', title: 'A wait list that knows what fits.',
@@ -389,7 +391,7 @@ function ShowSection({ s: s0, alt }: { s: Show; alt: boolean }) {
         ) : (
           <div className={s.shots.length > 1 ? 'sk-grid2' : undefined} style={{ display: 'grid', gap: 16, alignItems: 'center', marginBottom: 8 }}>
             {s.shots.map(x => (
-              <div key={x.src} style={frame}><img src={x.src} alt={x.alt} style={{ width: '100%', display: 'block' }} /></div>
+              <div key={x.src} style={frame}>{x.mobileSrc ? (<picture><source media="(max-width: 700px)" srcSet={x.mobileSrc} /><img src={x.src} alt={x.alt} style={{ width: '100%', display: 'block' }} /></picture>) : (<img src={x.src} alt={x.alt} style={{ width: '100%', display: 'block' }} />)}</div>
             ))}
           </div>
         ))}
