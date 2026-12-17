@@ -325,7 +325,7 @@ const SHOWS: Show[] = [
       ['Crew group chats', 'Dock hands and mechanics get group windows, so everyone sees who is handling what.'],
     ],
     shots: [
-      { src: '/collage/acme-messages.jpg', alt: 'Skipper messages inbox with unread conversations' },
+      { src: '/collage/messages-inbox.jpg', alt: 'Skipper messages inbox with unread conversations' },
     ],
   },
   {
